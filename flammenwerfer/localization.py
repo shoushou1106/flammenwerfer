@@ -245,7 +245,7 @@ class Histogram(ChunkData):
         assert self.section is not None
 
         shifts = []
-        for i in range(0x1FE, 0x80, -1):
+        for i in range(0x1FE, 0x80 - 1, -1):
             if ord(self.section[i]) < 0x80:
                 shifts.append(i)
         return shifts
